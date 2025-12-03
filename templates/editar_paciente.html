@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Paciente</title>
+    <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Editar Paciente</h1>
+        
+        <form action="/editar_paciente/{{ paciente[0] }}" method="POST">
+            <div class="form-row">
+                <label>Nome:
+                    <input type="text" name="nome" value="{{ paciente[1] }}" required>
+                </label>
+                <label>CPF:
+                    <input type="text" name="cpf" value="{{ paciente[2] }}" required>
+                </label>
+                <label>Data Nascimento:
+                    <input type="date" name="dataNasc" value="{{ paciente[3] }}" required>
+                </label>
+            </div>
+
+            <div class="form-row">
+                <select name="codPlano" required>
+                    <option value="">Selecione o plano</option>
+                    {% for cod, nome in planos_saude %}
+                        <option value="{{ cod }}" {% if cod == paciente[4] %}selected{% endif %}>
+                            {{ nome }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="button-container">
+                <button type="submit">Salvar Alterações</button>
+                <a href="/consulta" class="menu-button" style="background-color: gray;">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

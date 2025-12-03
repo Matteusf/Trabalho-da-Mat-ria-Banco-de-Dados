@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Pacientes Cadastrados</title>
+    <link rel="stylesheet" href="/static/estilo.css">
+    <style>
+        .btn-acao {
+            padding: 5px 10px;
+            text-decoration: none;
+            color: white;
+            border-radius: 4px;
+            margin: 0 2px;
+            font-size: 14px;
+        }
+        .btn-editar { background-color: #f39c12; }
+        .btn-excluir { background-color: #e74c3c; }
+        .btn-editar:hover { background-color: #e67e22; }
+        .btn-excluir:hover { background-color: #c0392b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pacientes Cadastrados</h1>
+
+        {% if mensagem_erro %}
+        <div class="error-message">{{ mensagem_erro }}</div>
+        {% endif %}
+
+        {% if pacientes %}
+        <div class="card">
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>CPF</th>
+                        <th>Nascimento</th>
+                        <th>Plano</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in pacientes %}
+                    <tr>
+                        <td>{{ p[0] }}</td> <td>{{ p[1] }}</td> <td>{{ p[2] }}</td> <td>{{ p[3] }}</td> <td>{{ p[4] }}</td> <td>
+                            <a href="/editar_paciente/{{ p[0] }}" class="btn-acao btn-editar">Editar</a>
+                            <a href="/excluir_paciente/{{ p[0] }}" class="btn-acao btn-excluir" onclick="return confirm('Tem certeza?');">Excluir</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="no-results">Nenhum paciente cadastrado.</p>
+        {% endif %}
+
+        <div class="back-button-container">
+            <a href="/" class="menu-button">Voltar ao Menu</a>
+        </div>
+    </div>
+</body>
+</html>
